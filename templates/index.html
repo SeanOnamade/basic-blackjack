@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blackjack</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Blackjack</h1>
+      <div id="header-right">
+        <div id="balance-display">Balance: <span id="balance">${{ balance }}</span></div>
+        <button id="history-toggle-btn" class="btn btn-ghost" title="Round History">History</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Dealer area -->
+      <section class="hand-area" id="dealer-area">
+        <div class="hand-label">
+          Dealer
+          <span class="score-badge" id="dealer-score"></span>
+        </div>
+        <div class="cards" id="dealer-cards"></div>
+      </section>
+
+      <!-- Result banner -->
+      <div id="result-banner" class="result-banner hidden"></div>
+
+      <!-- Player area -->
+      <section class="hand-area" id="player-area">
+        <div class="hand-label">
+          You
+          <span class="score-badge" id="player-score"></span>
+        </div>
+        <div class="cards" id="player-cards"></div>
+      </section>
+
+      <!-- Bet form (shown during betting phase) -->
+      <div id="bet-form" class="controls">
+        <label for="bet-slider">Place your bet:</label>
+        <div class="slider-bet-amount">$<input type="number" id="bet-display" min="1" value="50" /></div>
+        <input type="range" id="bet-slider" min="1" value="50" />
+        <div class="slider-ends">
+          <span>$1</span>
+          <span id="slider-max-label">$1000</span>
+        </div>
+        <button id="deal-btn" class="btn btn-primary">Deal</button>
+      </div>
+
+      <!-- Action buttons (shown during player_turn phase) -->
+      <div id="action-btns" class="controls hidden">
+        <button id="hit-btn" class="btn btn-primary">Hit</button>
+        <button id="stand-btn" class="btn btn-secondary">Stand</button>
+      </div>
+
+      <!-- Post-round controls -->
+      <div id="next-round-btns" class="controls hidden">
+        <button id="next-round-btn" class="btn btn-primary">Next Round</button>
+        <button id="new-game-btn" class="btn btn-ghost">New Game</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- History drawer -->
+  <div id="history-backdrop" class="history-backdrop hidden"></div>
+  <aside id="history-drawer" class="history-drawer hidden">
+    <div class="history-header">
+      <div class="history-title-row">
+        <span>Round History</span>
+        <button id="history-close-btn" class="history-close" title="Close">✕</button>
+      </div>
+      <div id="history-stats"></div>
+    </div>
+    <ul id="history-list"></ul>
+  </aside>
+
+  <!-- Broke overlay -->
+  <div id="broke-overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <h2>You're broke!</h2>
+      <p>Better luck next time, buddy.</p>
+      <button id="restart-btn" class="btn btn-primary">Play Again</button>
+    </div>
+  </div>
+
+  <script src="/static/game.js"></script>
+</body>
+</html>
